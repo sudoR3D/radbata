@@ -1,0 +1,239 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--shop-bg);
+  color: var(--shop-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--shop-accent);
+  outline-offset: 2px;
+}
+
+.console :focus-visible,
+.console-panel :focus-visible {
+  outline-color: var(--web);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- shell ---------- */
+
+.app-shell {
+  min-height: 100dvh;
+}
+
+.app {
+  min-height: 100dvh;
+}
+
+.shop-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.empty-state {
+  max-width: 520px;
+  margin: 15vh auto;
+  padding: 0 24px;
+  font-family: var(--font-sans);
+}
+
+.empty-state code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--shop-soft);
+  border: 1px solid var(--shop-line);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+/* ---------- console sheet (small screens) ---------- */
+
+.console-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  height: calc(72dvh + 56px);
+  transform: translateY(72dvh);
+  transition: transform 0.34s var(--sheet-spring);
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.app.sheet-open .console-stage {
+  transform: translateY(0);
+}
+
+.sheet-handle {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  border-top: 1px solid var(--console-line);
+  border-radius: 18px 18px 0 0;
+  background: var(--console-surface);
+  color: var(--console-text);
+  text-align: left;
+  box-shadow: 0 -12px 34px rgb(0 0 0 / 0.4);
+  z-index: 2;
+}
+
+.handle-grip {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--console-dim);
+}
+
+.sheet-title {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sheet-last {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--console-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.sheet-chevron {
+  flex: none;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.sheet-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.conn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--console-dim);
+  flex: none;
+}
+
+.conn-dot.on {
+  background: var(--api);
+}
+
+.conn-dot.off {
+  background: var(--db);
+}
+
+.console-panel {
+  flex: 1;
+  min-height: 0;
+  background: var(--console-bg);
+  overflow: hidden;
+}
+
+.console-panel:focus {
+  outline: none;
+}
+
+.sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  border: 0;
+  background: rgb(10 12 15 / 0.55);
+  backdrop-filter: blur(3px);
+  animation: scrim-in 0.25s var(--ease-out);
+}
+
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- desktop split ---------- */
+
+@media (min-width: 760px) {
+  .app {
+    display: grid;
+    grid-template-columns: 390px minmax(0, 1fr);
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .shop-stage {
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .console-stage {
+    position: static;
+    height: 100dvh;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .sheet-handle,
+  .sheet-scrim {
+    display: none;
+  }
+
+  .console-panel {
+    height: 100%;
+  }
+}

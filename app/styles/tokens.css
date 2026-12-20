@@ -1,0 +1,47 @@
+:root {
+  /* storefront */
+  --shop-bg: #f2ece2;
+  --shop-surface: #fffdf9;
+  --shop-ink: #17130e;
+  --shop-muted: #6f665a;
+  --shop-line: #e7ded0;
+  --shop-accent: #b8381a;
+  --shop-accent-ink: #fff8f3;
+  --shop-soft: #f6f0e6;
+
+  /* console */
+  --console-bg: #0a0c0f;
+  --console-surface: #12151a;
+  --console-raised: #171b21;
+  --console-line: #242b34;
+  --console-text: #e8edf3;
+  --console-muted: #8a96a5;
+  --console-dim: #5c6673;
+  --web: #79b8ff;
+  --api: #59d18c;
+  --db: #e5b454;
+  --danger: #ff6b6b;
+
+  /* type */
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* shape */
+  --radius-shop: 28px;
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --radius-console: 14px;
+
+  /* elevation */
+  --shadow-shop:
+    0 40px 90px -40px rgb(23 19 14 / 0.45), 0 2px 10px rgb(23 19 14 / 0.06);
+  --shadow-console: 0 20px 60px -30px rgb(0 0 0 / 0.8);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --sheet-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
